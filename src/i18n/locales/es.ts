@@ -105,7 +105,7 @@ export const es = {
       vinos: "Vinos",
     },
     notes: {
-      note1: "Cualquier taco en costra de queso +1€",
+      note1: "Cualquier taco en costra de queso +1,50€",
       note2: "Cualquier taco en tortilla de «Arete» (harina de trigo) +1€",
     },
     starters: {
