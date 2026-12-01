@@ -13,6 +13,8 @@ export default defineConfig({
         main: resolve(__dirname, "index.html"),
         temperatura: resolve(__dirname, "temperatura/index.html"),
         compras: resolve(__dirname, "compras/index.html"),
+        colaboracion28: resolve(__dirname, "colaboracion-28/index.html"),
+        colaboracion28Admin: resolve(__dirname, "colaboracion-28/admin/index.html"),
       },
     },
   },

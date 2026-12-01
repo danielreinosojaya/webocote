@@ -16,6 +16,7 @@ export const es = {
     horarios: "Horarios",
     menu: "Menú",
     galeria: "Galería",
+    evento28: "28 × Ocote",
     reservas: "Reservas",
     reservarMesa: "Reservar mesa",
     ariaLabel: "Principal",
@@ -42,6 +43,13 @@ export const es = {
     t4: "Cheves chingonas",
     t5: "Comer tacos hace bien",
     t6: "Tacos a la brasa",
+  },
+  evento28: {
+    kicker: "7 de diciembre",
+    titleHtml: "Colaboración <em>28 × Ocote</em>",
+    text:
+      "Mariano de la 28 y Marco Campos. Una sola noche. Regístrate aquí — sin WhatsApp ni Instagram.",
+    cta: "Reservar plaza",
   },
   experience: {
     kicker: "De México a Madrid",
@@ -348,6 +356,10 @@ export const es = {
     directName: "Reserva directa",
     directText: "Elige fecha, hora y comensales. Confirmación inmediata.",
     directBook: "Reservar aquí",
+    colabKicker: "7 de diciembre",
+    colabName: "28 × Ocote",
+    colabText: "Cena colaboración con Mariano de la 28 y Marco Campos.",
+    colabBook: "Reservar plaza",
     coverModalKicker: "Reserva directa",
     coverModalTitle: "Reservar mesa",
     coverClose: "Cerrar",

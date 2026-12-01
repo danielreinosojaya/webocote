@@ -16,6 +16,7 @@ export const en = {
     horarios: "Hours",
     menu: "Menu",
     galeria: "Gallery",
+    evento28: "28 × Ocote",
     reservas: "Reservations",
     reservarMesa: "Book a table",
     ariaLabel: "Main",
@@ -42,6 +43,13 @@ export const en = {
     t4: "Great beers",
     t5: "Eating tacos does you good",
     t6: "Charcoal-grilled tacos",
+  },
+  evento28: {
+    kicker: "December 7",
+    titleHtml: "Collaboration <em>28 × Ocote</em>",
+    text:
+      "Mariano de la 28 and Marco Campos. One night only. Register here — no WhatsApp or Instagram.",
+    cta: "Reserve a seat",
   },
   experience: {
     kicker: "From Mexico to Madrid",
@@ -348,6 +356,10 @@ export const en = {
     directName: "Direct booking",
     directText: "Pick the date, time and party size. Instant confirmation.",
     directBook: "Book here",
+    colabKicker: "December 7",
+    colabName: "28 × Ocote",
+    colabText: "Collaboration dinner with Mariano de la 28 and Marco Campos.",
+    colabBook: "Reserve a seat",
     coverModalKicker: "Direct booking",
     coverModalTitle: "Book a table",
     coverClose: "Close",

@@ -1,0 +1,699 @@
+/* Ocote · Colaboración 28 — registro + admin */
+
+:root {
+  color-scheme: dark;
+  --bg: #070605;
+  --bg-elevated: #0f0d0b;
+  --bg-soft: #14110e;
+  --fg: #f3eee6;
+  --fg-muted: rgba(243, 238, 230, 0.62);
+  --line: rgba(243, 238, 230, 0.12);
+  --accent: #8fd17a;
+  --accent-dim: rgba(143, 209, 122, 0.18);
+  --danger: #c45c4a;
+  --warning: #d4a24a;
+  --radius: 999px;
+  --radius-box: 1rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --shell-pad-x: max(1.15rem, var(--safe-left), var(--safe-right));
+  --touch-min: 3rem;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("/web/fonts/courier-prime.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("/web/fonts/courier-prime-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body.colab-app {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(143, 209, 122, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(196, 92, 74, 0.06), transparent 50%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+.colab-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding:
+    calc(1.25rem + var(--safe-top))
+    var(--shell-pad-x)
+    calc(2rem + var(--safe-bottom));
+}
+
+.colab-app--admin .colab-shell {
+  max-width: 42rem;
+}
+
+/* —— Brand / hero —— */
+.colab-brand {
+  text-align: center;
+  margin-bottom: 1.75rem;
+  animation: colab-rise 0.7s var(--ease-out) both;
+}
+
+.colab-brand__logo {
+  width: 3.25rem;
+  height: auto;
+  margin: 0 auto 1rem;
+  opacity: 0.95;
+}
+
+.colab-brand__eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.colab-brand__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 8vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.colab-brand__title em {
+  font-style: italic;
+  color: rgba(243, 238, 230, 0.78);
+}
+
+.colab-brand__meta {
+  margin: 0.85rem 0 0;
+  color: var(--fg-muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.colab-brand__meta strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.colab-intro {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 0.88rem;
+  animation: colab-rise 0.7s var(--ease-out) 0.08s both;
+}
+
+/* —— Form —— */
+.colab-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: colab-rise 0.7s var(--ease-out) 0.14s both;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field__label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.field__hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg-elevated);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input::placeholder {
+  color: rgba(243, 238, 230, 0.35);
+}
+
+.input:focus,
+.select:focus {
+  border-color: rgba(143, 209, 122, 0.55);
+  background: var(--bg-soft);
+}
+
+.input--error,
+.select--error {
+  border-color: rgba(196, 92, 74, 0.7);
+}
+
+.phone-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.6rem;
+}
+
+.phone-row--other {
+  grid-template-columns: 4.75rem 1fr;
+}
+
+.phone-prefix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg-soft);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--fg-muted);
+}
+
+.phone-prefix-input {
+  text-align: center;
+  padding-inline: 0.4rem;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid var(--fg-muted);
+  border-bottom: 1.5px solid var(--fg-muted);
+  transform: translateY(-60%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select {
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+/* —— Upload —— */
+.upload {
+  border: 1px dashed rgba(243, 238, 230, 0.22);
+  border-radius: var(--radius-box);
+  background: rgba(15, 13, 11, 0.65);
+  padding: 1.1rem;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload--active,
+.upload:has(:focus-visible) {
+  border-color: rgba(143, 209, 122, 0.5);
+  background: var(--accent-dim);
+}
+
+.upload__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 1.1rem;
+  margin-top: 0.65rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.upload__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.upload__name {
+  margin: 0.65rem 0 0;
+  font-size: 0.8rem;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.upload__clear {
+  margin-top: 0.4rem;
+  background: none;
+  border: none;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* —— Buttons —— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--touch-min);
+  padding: 0.85rem 1.35rem;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: none;
+  color: var(--fg);
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.2s var(--ease-out), background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #0a1208;
+  border-color: var(--accent);
+}
+
+.btn--primary:active {
+  background: #a6e98d;
+}
+
+.btn--ghost {
+  border-color: var(--line);
+  background: transparent;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--sm {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.7rem;
+}
+
+.colab-form__actions {
+  margin-top: 0.5rem;
+}
+
+.colab-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(196, 92, 74, 0.15);
+  border: 1px solid rgba(196, 92, 74, 0.35);
+  color: #f0b4aa;
+  font-size: 0.85rem;
+}
+
+.colab-ok {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--accent-dim);
+  border: 1px solid rgba(143, 209, 122, 0.35);
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.colab-footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 0.75rem;
+}
+
+.colab-footer a {
+  color: var(--fg);
+}
+
+/* —— Success —— */
+.colab-success {
+  text-align: center;
+  padding: 2rem 0 1rem;
+  animation: colab-rise 0.6s var(--ease-out) both;
+}
+
+.colab-success__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.colab-success h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.colab-success p {
+  margin: 0;
+  color: var(--fg-muted);
+}
+
+/* —— Admin login —— */
+.colab-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 20rem;
+  margin: 1.5rem auto 0;
+  animation: colab-rise 0.6s var(--ease-out) both;
+}
+
+.colab-login__hint {
+  margin: 0 0 0.25rem;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+}
+
+/* —— Admin shell —— */
+.admin-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-header__eyebrow {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.admin-header__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 540px) {
+  .admin-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: rgba(15, 13, 11, 0.7);
+}
+
+.stat__n {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.admin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.filter-chip {
+  min-height: 2.2rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filter-chip.is-active {
+  background: var(--accent-dim);
+  border-color: rgba(143, 209, 122, 0.45);
+  color: var(--accent);
+}
+
+.reserva-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.reserva {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-box);
+  background: rgba(15, 13, 11, 0.75);
+  padding: 1rem 1.05rem;
+  animation: colab-rise 0.45s var(--ease-out) both;
+}
+
+.reserva__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.reserva__name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.reserva__meta {
+  margin: 0.15rem 0 0;
+  color: var(--fg-muted);
+  font-size: 0.78rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--nuevo {
+  background: rgba(212, 162, 74, 0.18);
+  color: var(--warning);
+}
+
+.badge--contactado {
+  background: rgba(143, 209, 122, 0.12);
+  color: var(--accent);
+}
+
+.badge--confirmado {
+  background: rgba(143, 209, 122, 0.22);
+  color: #b8ebb0;
+}
+
+.badge--cancelado {
+  background: rgba(196, 92, 74, 0.18);
+  color: #f0b4aa;
+}
+
+.reserva__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.65rem 0;
+  font-size: 0.85rem;
+}
+
+.reserva__contact a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  width: fit-content;
+}
+
+.reserva__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.reserva__comprobante {
+  margin-top: 0.65rem;
+}
+
+.reserva__preview {
+  margin-top: 0.5rem;
+  max-width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid var(--line);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--fg-muted);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-box);
+}
+
+@keyframes colab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colab-brand,
+  .colab-intro,
+  .colab-form,
+  .colab-success,
+  .reserva {
+    animation: none;
+  }
+}

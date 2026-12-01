@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "db:migrate": "node scripts/migrate.mjs",
     "db:migrate:compras": "node scripts/migrate-compras.mjs",
+    "db:migrate:colaboracion": "node scripts/migrate-colaboracion.mjs",
     "db:migrate:doble": "node scripts/migrate-doble-lectura.mjs",
     "db:equipos": "node scripts/update-equipos.mjs"
   },
